@@ -36,4 +36,17 @@ class TestLibrarySprint2(unittest.TestCase):
         self.lib.borrow_book("B001")
         self.lib.return_book("B001")
         self.assertFalse(self.lib.books["B001"]["borrowed"])
+class TestLibrarySprint3(unittest.TestCase):
+
+    def setUp(self):
+        self.lib = Library()
+        self.lib.add_book("B001", "Python", "Guido")
+
+    def test_report_header(self):
+        report = self.lib.generate_report()
+        self.assertIn("Book ID | Title | Author | Status", report)
+
+    def test_report_contains_book(self):
+        report = self.lib.generate_report()
+        self.assertIn("B001", report)
 
